@@ -28,6 +28,12 @@ async function rpc(nom, args) {
   if (!r.ok) throw new Error(j && ['P0001', '42501'].includes(j.code) ? j.message : 'Le serveur n\'a pas pu traiter la demande.');
   return j;
 }
+async function fonction(nom, corps) {
+  const r = await fetch(`${C.url}/functions/v1/${nom}`, { method: 'POST', headers: { apikey: C.cle, Authorization: 'Bearer ' + await jeton(), 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j && j.message ? j.message : 'Le serveur n\'a pas pu traiter la demande.');
+  return j;
+}
 async function fichier(nom, version) {
   const u = `${C.url}/storage/v1/object/authenticated/site/${nom}?v=${version || Date.now()}`;
   let c = null; if (version && window.caches) try { c = await caches.open(CACHE); const m = await c.match(u); if (m) return m; } catch (e) { c = null; }
@@ -57,7 +63,7 @@ function motDePasse() {
 async function ouvre() {
   const espace = await rpc('mon_espace');
   if (!espace) { garde(null); session = null; throw new Refus('Ce compte n\'est pas autorisé sur ce site.'); }
-  window.EN_LIGNE = { espace, rpc, fichier, deconnexion, motDePasse };
+  window.EN_LIGNE = { espace, rpc, fonction, fichier, deconnexion, motDePasse };
   const [js, accueil] = await Promise.all([fichier('application.js').then(r => r.text()), fichier('accueil.json').then(r => r.json())]);
   window.EN_LIGNE.accueil = accueil;
   const lance = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('Chargement impossible.')); document.head.appendChild(s); });
