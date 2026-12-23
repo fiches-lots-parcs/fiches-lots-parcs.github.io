@@ -44,11 +44,11 @@ async function deconnexion() {
 function motDePasse() {
   const d = document.createElement('dialog'); d.style.cssText = 'border:1px solid #01253B;border-radius:12px;padding:22px;width:300px;font:14px Helvetica,Arial,sans-serif;color:#01253B';
   const champ = n => `<label style="display:block;margin:10px 0 4px">${n}</label><input type="password" autocomplete="new-password" style="width:100%;box-sizing:border-box;padding:8px;font:inherit">`;
-  d.innerHTML = `<b>Changer mon mot de passe</b>${champ('Nouveau mot de passe (12 caractères au moins)')}${champ('Confirmation')}<p style="color:#E20026;min-height:18px;margin:10px 0"></p><button type="button">Enregistrer</button> <button type="button">Annuler</button>`;
+  d.innerHTML = `<b>Changer mon mot de passe</b>${champ('Nouveau mot de passe (6 caractères au moins)')}${champ('Confirmation')}<p style="color:#E20026;min-height:18px;margin:10px 0"></p><button type="button">Enregistrer</button> <button type="button">Annuler</button>`;
   const [a, b] = d.querySelectorAll('input'), [ok, non] = d.querySelectorAll('button'), m = d.querySelector('p');
   non.onclick = () => d.close(); d.onclose = () => d.remove();
   ok.onclick = async () => {
-    if (a.value.length < 12) { m.textContent = '12 caractères au moins.'; return; }
+    if (a.value.length < 6) { m.textContent = '6 caractères au moins.'; return; }
     if (a.value !== b.value) { m.textContent = 'Les deux saisies ne correspondent pas.'; return; }
     ok.disabled = true; try { await auth('user', { password: a.value }, 'PUT', await jeton()); d.close(); alert('Mot de passe modifié.'); } catch (e) { m.textContent = e.message; ok.disabled = false; }
   };
