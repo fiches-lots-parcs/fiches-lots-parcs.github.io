@@ -64,8 +64,7 @@ async function ouvre() {
   const espace = await rpc('mon_espace');
   if (!espace) { garde(null); session = null; throw new Refus('Ce compte n\'est pas autorisé sur ce site.'); }
   window.EN_LIGNE = { espace, rpc, fonction, fichier, deconnexion, motDePasse };
-  const [js, accueil] = await Promise.all([fichier('application.js').then(r => r.text()), fichier('accueil.json').then(r => r.json())]);
-  window.EN_LIGNE.accueil = accueil;
+  const js = await fichier('application.js').then(r => r.text());
   const lance = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => ko(new Error('Chargement impossible.')); document.head.appendChild(s); });
   await lance('lib/pptxgen.bundle.js');
   await lance(URL.createObjectURL(new Blob([js], { type: 'text/javascript' })));
