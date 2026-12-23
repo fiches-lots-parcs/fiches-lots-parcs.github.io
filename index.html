@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://flyqnvtwzdirlqdzofeh.supabase.co; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Connexion</title><link rel="icon" href="data:,">
+<style>
+#cx{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#01253B;max-width:320px;margin:16vh auto 0;padding:28px;border:1px solid #D9DDE1;border-radius:12px}
+#cx h1{font-size:20px;margin:0 0 18px}#cx label{display:block;font-size:13px;margin:12px 0 4px}
+#cx input{width:100%;box-sizing:border-box;padding:9px 10px;font:inherit;border:1px solid #01253B;border-radius:6px}
+#cx button{width:100%;margin-top:18px;padding:10px;font:inherit;color:#fff;background:#01253B;border:0;border-radius:999px;cursor:pointer}#cx button:disabled{opacity:.5}
+#cxMsg{min-height:18px;margin:12px 0 0;font-size:13px;color:#E20026}
+</style></head>
+<body><form id="cx" hidden><h1>Connexion</h1>
+<label for="cxId">Identifiant</label><input id="cxId" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="cxMdp">Mot de passe</label><input id="cxMdp" type="password" autocomplete="current-password" required>
+<button id="cxOk">Se connecter</button><p id="cxMsg" role="alert"></p></form>
+<script src="config.js"></script><script src="connexion.js"></script></body></html>
