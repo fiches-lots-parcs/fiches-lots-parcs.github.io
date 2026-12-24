@@ -2,15 +2,18 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://flyqnvtwzdirlqdzofeh.supabase.co; frame-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Connexion</title><link rel="icon" href="data:,">
+<title>Fiches lots Parcs d'Activités</title><link rel="icon" href="data:,">
 <style>
-#cx{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#01253B;max-width:320px;margin:12vh auto 0;padding:28px;border:1px solid #D9DDE1;border-radius:12px}
-#cx h1{font-size:20px;margin:0 0 18px}#cx label{display:block;font-size:13px;margin:12px 0 4px}
-#cx input{width:100%;box-sizing:border-box;padding:9px 10px;font:16px Helvetica,Arial,sans-serif;border:1px solid #01253B;border-radius:6px}
-#cx button{width:100%;margin-top:18px;padding:10px;font:inherit;color:#fff;background:#01253B;border:0;border-radius:999px;cursor:pointer}#cx button:disabled{opacity:.5}
-#cxMsg{min-height:18px;margin:12px 0 0;font-size:13px;color:#E20026}
+/* Perspective de Carquefou sous un voile bleu marine (24/12) : remplit l'écran sans jamais être étirée (cover). Seulement quand le formulaire est affiché. */
+body{margin:0}body:has(#cx:not([hidden])){display:flow-root;min-height:100vh;background:#5C7482}
+body:has(#cx:not([hidden]))::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(1,37,59,.55),rgba(1,37,59,.55)),url(fond.jpg) 62% 55%/cover no-repeat}
+#cx{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#fff;max-width:min(320px,calc(100vw - 88px));margin:12vh auto 0;padding:28px}
+#cx h1{font-size:26px;line-height:1.25;margin:0 0 18px}#cx label{display:block;font-size:13px;margin:12px 0 4px}
+#cx input{width:100%;box-sizing:border-box;padding:9px 10px;font:16px Helvetica,Arial,sans-serif;color:#01253B;background:#fff;border:1px solid #fff;border-radius:6px}
+#cx button{width:100%;margin-top:18px;padding:10px;font:inherit;color:#fff;background:#E20026;border:0;border-radius:999px;cursor:pointer}#cx button:disabled{opacity:.5}
+#cxMsg{min-height:18px;margin:12px 0 0;font-size:13px;font-weight:bold;color:#fff}
 </style></head>
-<body><form id="cx" hidden><h1>Connexion</h1>
+<body><form id="cx" hidden><h1>Fiches lots<br>Parcs d'Activités</h1>
 <label for="cxId">Identifiant</label><input id="cxId" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="cxMdp">Mot de passe</label><input id="cxMdp" type="password" autocomplete="current-password" required>
 <button id="cxOk">Se connecter</button><p id="cxMsg" role="alert"></p></form>
